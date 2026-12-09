@@ -66,7 +66,26 @@
                 !belastungsplanDTO.kreisverkehr &&
                 !isQJSZaehlung &&
                 !isFJSZaehlung &&
-                !isQUZaehlung
+                !isQUZaehlung &&
+                requiresLegacyKreuzung
+              "
+              :dimension="contentHeight"
+              :data="belastungsplanDTO as LadeBelastungsplanDTO"
+              @print="storeSvg($event)"
+            />
+
+            <belastungsplan-kreuzung-web-component
+              v-if="
+                !belastungsplanDTO.kreisverkehr &&
+                !isQJSZaehlung &&
+                !isFJSZaehlung &&
+                !isQUZaehlung &&
+                !requiresLegacyKreuzung &&
+                belastungsplanDTO.belastungsplanTyp ===
+                  BelastungsplanTyp.DEFAULT &&
+                belastungsplanDTO.value1 &&
+                belastungsplanDTO.value2 &&
+                belastungsplanDTO.value3
               "
               :dimension="contentHeight"
               :data="belastungsplanDTO as LadeBelastungsplanDTO"
@@ -244,6 +263,7 @@ import SpeedDial from "@/components/messstelle/charts/SpeedDial.vue";
 import BelastungsplanCard from "@/components/zaehlstelle/charts/BelastungsplanCard.vue";
 import BelastungsplanFjsSvg from "@/components/zaehlstelle/charts/BelastungsplanFjsSvg.vue";
 import BelastungsplanKreuzungSvg from "@/components/zaehlstelle/charts/BelastungsplanKreuzungSvg.vue";
+import BelastungsplanKreuzungWebComponent from "@/components/zaehlstelle/charts/BelastungsplanKreuzungWebComponent.vue";
 import BelastungsplanQjsSvg from "@/components/zaehlstelle/charts/BelastungsplanQjsSvg.vue";
 import BelastungsplanQuSvg from "@/components/zaehlstelle/charts/BelastungsplanQuSvg.vue";
 import BelastungsplanSchematischeUebersicht from "@/components/zaehlstelle/charts/BelastungsplanSchematischeUebersicht.vue";
@@ -327,6 +347,15 @@ const zeitreiheCard = ref<InstanceType<typeof ZeitreiheCard> | null>();
 const snackbarStore = useSnackbarStore();
 const userStore = useUserStore();
 const zaehlstelleStore = useZaehlstelleStore();
+const requiresLegacyKreuzung = computed(() => {
+  const data = belastungsplanDTO.value as LadeBelastungsplanDTO;
+  return (
+    zaehlstelleStore.isDifferenzdatenDarstellung ||
+    [data.value1, data.value2, data.value3].some(
+      (value) => value?.filled && value.percent
+    )
+  );
+});
 const historyStore = useHistoryStore();
 const reportTools = useReportTools();
 const downloadUtils = useDownloadUtils();

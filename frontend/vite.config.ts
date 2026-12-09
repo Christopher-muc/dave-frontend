@@ -11,7 +11,19 @@ import vuetify, { transformAssetUrls } from "vite-plugin-vuetify";
 export default defineConfig({
   plugins: [
     vue({
-      template: { transformAssetUrls },
+      template: {
+        transformAssetUrls,
+        compilerOptions: {
+          isCustomElement: (tag) =>
+            [
+              "fjs-belastungsplan",
+              "fjs-belastungsplan-clickable",
+              "qu-belastungsplan",
+              "qu-belastungsplan-clickable",
+              "kreuzung-belastungsplan",
+            ].includes(tag),
+        },
+      },
     }),
     // https://github.com/vuetifyjs/vuetify-loader/tree/next/packages/vite-plugin
     vuetify({
