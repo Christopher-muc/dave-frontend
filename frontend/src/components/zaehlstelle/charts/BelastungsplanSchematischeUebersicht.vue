@@ -13,8 +13,8 @@
   />
 
   <belastungsplan-qjs-svg-schematische-uebersicht
-    id="schematische-uebersicht-qjs"
     v-if="drawSchematischeUebersicht && isQjsBelastungsplan(data)"
+    id="schematische-uebersicht-qjs"
     :dimension="dimension"
     :data="data"
     :options="options"
@@ -22,15 +22,16 @@
     @print="emitPrint($event)"
   />
 
-  <belastungsplan-fjs-and-qu-svg-schematische-uebersicht
-    id="schematische-uebersicht-fjs-qu"
+  <knotenverkehr-web-component
     v-if="
       drawSchematischeUebersicht &&
       (isFjsBelastungsplan(data) || isQuBelastungsplan(data))
     "
-    :dimension="dimension"
-    :data="data"
-    :options="options"
+    id="schematische-uebersicht-fjs-qu"
+    :height="dimension"
+    :model-value="options"
+    :interactive="false"
+    schematic
     style="position: absolute; opacity: 0; pointer-events: none"
     @print="emitPrint($event)"
   />
@@ -45,9 +46,9 @@ import type {
 } from "@/api/client";
 import type Options from "@/types/zaehlung/Options";
 
-import BelastungsplanFjsAndQuSvgSchematischeUebersicht from "@/components/zaehlstelle/charts/BelastungsplanFjsAndQuSvgSchematischeUebersicht.vue";
 import BelastungsplanKreuzungSvgSchematischeUebersicht from "@/components/zaehlstelle/charts/BelastungsplanKreuzungSvgSchematischeUebersicht.vue";
 import BelastungsplanQjsSvgSchematischeUebersicht from "@/components/zaehlstelle/charts/BelastungsplanQjsSvgSchematischeUebersicht.vue";
+import KnotenverkehrWebComponent from "@/components/zaehlstelle/charts/KnotenverkehrWebComponent.vue";
 import BelastungsplanTyp from "@/types/enum/BelastungsplanTyp";
 
 interface Props {
@@ -57,7 +58,7 @@ interface Props {
   drawSchematischeUebersicht: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   dimension: "600vh",
 });
 
@@ -65,7 +66,7 @@ const emits = defineEmits<{
   (e: "print", v: Blob): void;
 }>();
 
-function emitPrint(event: any) {
+function emitPrint(event: Blob) {
   emits("print", event);
 }
 
