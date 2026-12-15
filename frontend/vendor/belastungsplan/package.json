@@ -1,0 +1,43 @@
+{
+  "name": "belastungsplan",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "exports": {
+    "./fjs": {
+      "types": "./fjs/fjs-belastungsplan.es.d.ts",
+      "default": "./fjs/fjs-belastungsplan.es.js"
+    },
+    "./fjs/clickable": {
+      "types": "./fjs/fjs-belastungsplan.es.d.ts",
+      "default": "./fjs/fjs-belastungsplan-clickable.es.js"
+    },
+    "./qu": {
+      "types": "./qu/qu-belastungsplan.es.d.ts",
+      "default": "./qu/qu-belastungsplan.es.js"
+    },
+    "./qu/clickable": {
+      "types": "./qu/qu-belastungsplan.es.d.ts",
+      "default": "./qu/qu-belastungsplan-clickable.es.js"
+    },
+    "./qjs": {
+      "types": "./qjs/qjs-belastungsplan.es.d.ts",
+      "default": "./qjs/qjs-belastungsplan.es.js"
+    },
+    "./qjs/clickable": {
+      "types": "./qjs/qjs-belastungsplan.es.d.ts",
+      "default": "./qjs/qjs-belastungsplan-clickable.es.js"
+    },
+    "./kreuzung": {
+      "types": "./kreuzung/kreuzung-belastungsplan.es.d.ts",
+      "default": "./kreuzung/kreuzung-belastungsplan.es.js"
+    },
+    "./fjs-*.json": "./fjs/fjs-*.json",
+    "./qu-*.json": "./qu/qu-*.json",
+    "./kreuzung-*.json": "./kreuzung/kreuzung-*.json",
+    "./qjs-*.json": "./qjs/qjs-*.json"
+  }
+}

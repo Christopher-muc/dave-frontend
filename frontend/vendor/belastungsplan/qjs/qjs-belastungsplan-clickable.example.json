@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "zaehlstelle": "Zählstelle 170719",
+    "stadtbezirk": "Stadtbezirk 8",
+    "datum": "Zähldatum: 01.01.2026"
+  },
+  "legend": {
+    "zeitraum": {
+      "text": "Tageswert",
+      "bold": true
+    },
+    "zaehlwert": "hochgerechnet",
+    "verkehrsart": {
+      "text": "FUSS",
+      "bold": true
+    }
+  },
+  "showNorthArrow": false,
+  "size": "100%",
+  "streetNames": {
+    "left": {
+      "above": {
+        "text": "Musterstraße",
+        "bold": true,
+        "color": "#1565c0"
+      },
+      "below": "zwischen Platz A und Platz B"
+    },
+    "right": {
+      "middle": {
+        "text": "Beispielallee",
+        "color": "#666"
+      }
+    }
+  },
+  "armPair": {
+    "first": 6,
+    "second": 8
+  },
+  "clickable": true,
+  "arrows": [
+    {
+      "number": 1,
+      "visible": true,
+      "color": "#6a1b9a",
+      "selected": true
+    },
+    {
+      "number": 2,
+      "visible": true,
+      "color": "#6a1b9a",
+      "selected": true
+    },
+    {
+      "number": 3,
+      "visible": true,
+      "color": "#795548",
+      "selected": false
+    },
+    {
+      "number": 4,
+      "visible": true,
+      "color": "#795548",
+      "selected": false
+    }
+  ],
+  "inactiveArrowColor": "#9e9e9e",
+  "scale": {
+    "half": 500,
+    "max": 1000
+  }
+}

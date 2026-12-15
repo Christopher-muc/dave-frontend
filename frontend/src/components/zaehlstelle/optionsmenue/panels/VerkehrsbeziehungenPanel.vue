@@ -17,11 +17,14 @@
         :header-text="headerText"
       />
 
-      <knotenverkehr-form
-        v-if="
-          activeZaehlung.zaehlart === Zaehlart.Fjs ||
-          activeZaehlung.zaehlart === Zaehlart.Qu
-        "
+      <fjs-knotenverkehr-web-component
+        v-if="activeZaehlung.zaehlart === Zaehlart.Fjs"
+        v-model="chosenOptionsCopy"
+        :height="height"
+      />
+
+      <qu-knotenverkehr-web-component
+        v-else-if="activeZaehlung.zaehlart === Zaehlart.Qu"
         v-model="chosenOptionsCopy"
         :height="height"
       />
@@ -48,7 +51,8 @@ import { computed, ref } from "vue";
 
 import { Zaehlart } from "@/api/client";
 import PanelHeader from "@/components/common/PanelHeader.vue";
-import KnotenverkehrForm from "@/components/zaehlstelle/optionsmenue/panels/verkehrsbeziehungen/KnotenverkehrForm.vue";
+import FjsKnotenverkehrWebComponent from "@/components/zaehlstelle/charts/FjsKnotenverkehrWebComponent.vue";
+import QuKnotenverkehrWebComponent from "@/components/zaehlstelle/charts/QuKnotenverkehrWebComponent.vue";
 import QuerschnittJeStrassenseiteForm from "@/components/zaehlstelle/optionsmenue/panels/verkehrsbeziehungen/QuerschnittJeStrassenseiteForm.vue";
 import VerkehrsbeziehungKreuzungForm from "@/components/zaehlstelle/optionsmenue/panels/verkehrsbeziehungen/VerkehrsbeziehungKreuzungForm.vue";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";

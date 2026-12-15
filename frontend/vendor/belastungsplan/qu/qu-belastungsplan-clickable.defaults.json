@@ -1,0 +1,155 @@
+{
+  "metadata": {},
+  "legend": {},
+  "showNorthArrow": false,
+  "size": "100%",
+  "centerColor": "#1565C0",
+  "armColor": "#1565C0",
+  "inactiveArmColor": "#EEEEEE",
+  "activeMovementColor": "#D50000",
+  "inactiveMovementColor": "#9E9E9E",
+  "arm1": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "from": "W",
+        "to": "O"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "from": "O",
+        "to": "W"
+      }
+    ]
+  },
+  "arm2": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "from": "N",
+        "to": "S"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "from": "S",
+        "to": "N"
+      }
+    ]
+  },
+  "arm3": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "from": "W",
+        "to": "O"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "from": "O",
+        "to": "W"
+      }
+    ]
+  },
+  "arm4": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "from": "N",
+        "to": "S"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "from": "S",
+        "to": "N"
+      }
+    ]
+  },
+  "arm5": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "from": "NW",
+        "to": "SO"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "from": "SO",
+        "to": "NW"
+      }
+    ]
+  },
+  "arm6": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "from": "NO",
+        "to": "SW"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "from": "SW",
+        "to": "NO"
+      }
+    ]
+  },
+  "arm7": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "from": "NW",
+        "to": "SO"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "from": "SO",
+        "to": "NW"
+      }
+    ]
+  },
+  "arm8": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "from": "NO",
+        "to": "SW"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "from": "SW",
+        "to": "NO"
+      }
+    ]
+  }
+}

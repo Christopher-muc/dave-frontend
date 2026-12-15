@@ -1,34 +1,50 @@
 <template>
   <v-sheet id="belastungsplan-zaehlstelle">
     <kreuzung-belastungsplan
-      ref="planRef"
+      :style="{ width: size }"
+      :size.prop="size"
+      :showNorthArrow.prop="true"
+      :metadata.prop="metadata"
+      :legend.prop="legend"
+      :scale.prop="scale"
+      :arm1.prop="arms[0]"
+      :arm2.prop="arms[1]"
+      :arm3.prop="arms[2]"
+      :arm4.prop="arms[3]"
+      :arm5.prop="arms[4]"
+      :arm6.prop="arms[5]"
+      :arm7.prop="arms[6]"
+      :arm8.prop="arms[7]"
       @print="handlePrint"
     />
   </v-sheet>
 </template>
 
 <script setup lang="ts">
-import type BelastungsplanDataDTO from "@/types/zaehlung/zaehldaten/BelastungsplanDataDTO";
-import type LadeBelastungsplanDTO from "@/types/zaehlung/zaehldaten/LadeBelastungsplanDTO";
-import type { KreuzungBelastungsplan } from "belastungsplan/kreuzung";
+import type {
+  BelastungsplanDataDTO,
+  LadeBelastungsplanDTO,
+} from "@/api/client";
 
 import { KNOTENARM_NUMBERS } from "belastungsplan/kreuzung";
-import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
+import { computed, watch } from "vue";
 import { useDisplay } from "vuetify";
 
+import { Zaehldauer, Zeitblock } from "@/api/client";
 import { BelastungsplanConstants } from "@/components/zaehlstelle/charts/BelastungsplanConstants";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Zaehldauer from "@/types/enum/Zaehldauer";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
-import Zeitblock, { zeitblockInfo } from "@/types/enum/Zeitblock";
-import { zeitblockStuendlichInfo } from "@/types/enum/ZeitblockStuendlich";
+import {
+  zeitblockInfo,
+  zeitblockStuendlichInfo,
+} from "@/types/enum/ZeitblockText";
 import { useBelastungsplanAnzeigeUtils } from "@/util/BelastungsplanAnzeigeUtils";
 import { useDateUtils } from "@/util/DateUtils";
 import { useStrassennameUtils } from "@/util/StrassennameUtils";
 
 const props = withDefaults(
   defineProps<{ data: LadeBelastungsplanDTO; dimension?: string }>(),
-  { dimension: "600vh" }
+  { dimension: "60vh" }
 );
 const emit = defineEmits<{ (event: "print", blob: Blob): void }>();
 const store = useZaehlstelleStore();
@@ -36,25 +52,32 @@ const display = useDisplay();
 const anzeige = useBelastungsplanAnzeigeUtils();
 const dateUtils = useDateUtils();
 const strassenname = useStrassennameUtils();
-const planRef = ref<KreuzungBelastungsplan | null>(null);
-const ready = ref(false);
 const zaehlung = computed(() => store.getAktiveZaehlung);
 const optionen = computed(() => store.getFilteroptions);
-const minSize = computed(
-  () => (parseInt(props.dimension) * display.height.value) / 100
-);
-const maxSize = computed(
-  () => (parseInt(props.dimension) * display.width.value) / 100
-);
+const minSize = computed(() => {
+  const dimension = props.dimension.trim();
+  const value = parseFloat(dimension);
+  if (!Number.isFinite(value) || value <= 0) return display.height.value * 0.6;
+  if (dimension.endsWith("vh")) return (value * display.height.value) / 100;
+  if (dimension.endsWith("vw")) return (value * display.width.value) / 100;
+  return value;
+});
+const maxSize = computed(() => {
+  if (!display.height.value) return minSize.value;
+  return Math.max(
+    minSize.value,
+    (minSize.value * display.width.value) / display.height.value
+  );
+});
 const size = computed(
-  () => `${store.getSizeBelastungsplanSvg || minSize.value}px`
+  () => `${Math.max(store.getSizeBelastungsplanSvg || 0, minSize.value)}px`
 );
 
 const zaehlzeit = computed(() => {
   switch (optionen.value.zeitauswahl) {
     case Zeitauswahl.TAGESWERT:
-      return zaehlung.value.zaehldauer === Zaehldauer.DAUER_24_STUNDEN
-        ? (zeitblockInfo.get(Zeitblock.ZB_00_24)?.title ?? "")
+      return zaehlung.value.zaehldauer === Zaehldauer.Dauer24Stunden
+        ? (zeitblockInfo.get(Zeitblock.Zb0024)?.title ?? "")
         : "hochgerechnet";
     case Zeitauswahl.BLOCK:
       return zeitblockInfo.get(optionen.value.zeitblock)?.title ?? "";
@@ -84,8 +107,11 @@ function createArm(nummer: (typeof KNOTENARM_NUMBERS)[number]) {
     (arm) => arm.nummer === nummer
   );
   if (!knotenarm) return undefined;
-  const lines = strassenname.getStreetLines(knotenarm);
   const index = nummer - 1;
+  const lines = strassenname.getStreetLines({
+    ...knotenarm,
+    strassenname: props.data.streets?.[index] || knotenarm.strassenname,
+  });
   const targets = new Set<number>();
   const movements = zaehlung.value.verkehrsbeziehungen
     .filter((item) => {
@@ -108,11 +134,11 @@ function createArm(nummer: (typeof KNOTENARM_NUMBERS)[number]) {
           optionen.value.nachIds.includes(item.von));
       return {
         to: item.nach as (typeof KNOTENARM_NUMBERS)[number],
-        color: store.isBlackprintMode
-          ? BelastungsplanConstants.blackPrintColor
-          : selected
-            ? BelastungsplanConstants.farben.get(nummer)
-            : BelastungsplanConstants.inaktivColor,
+        color: selected
+          ? store.isBlackprintMode
+            ? BelastungsplanConstants.blackPrintColor
+            : BelastungsplanConstants.farben.get(nummer)
+          : BelastungsplanConstants.inaktivColor,
         trafficCount: counts((data) => data.values[index]?.[item.nach - 1]),
       };
     });
@@ -132,25 +158,27 @@ function handlePrint(event: Event) {
   emit("print", (event as CustomEvent<[Blob]>).detail[0]);
 }
 
-watchEffect(() => {
-  const plan = planRef.value;
-  if (!ready.value || !plan) return;
-  plan.size = size.value;
-  plan.showNorthArrow = true;
-  plan.metadata = {
-    zaehlstelle: {
-      text: `Zählstelle ${store.getZaehlstelleHeader.nummer}`,
-      bold: true,
-    },
-    stadtbezirk: store.getZaehlstelleHeader.stadtbezirkNummer
-      ? `Stadtbezirk ${store.getZaehlstelleHeader.stadtbezirkNummer}`
-      : "",
-    datum: dateUtils.getShortVersionOfDate(new Date(zaehlung.value.datum)),
-  };
+const arms = computed(() => KNOTENARM_NUMBERS.map(createArm));
+const metadata = computed(() => ({
+  zaehlstelle: {
+    text: `Zählstelle ${store.getZaehlstelleHeader.nummer}`,
+    bold: true,
+  },
+  stadtbezirk: store.getZaehlstelleHeader.stadtbezirkNummer
+    ? `Stadtbezirk ${store.getZaehlstelleHeader.stadtbezirkNummer}`
+    : "",
+  datum: dateUtils.getShortVersionOfDate(new Date(zaehlung.value.datum)),
+}));
+const legend = computed(() => {
   const labels = [props.data.value1, props.data.value2, props.data.value3]
     .filter((value) => value.filled)
     .map((value) => value.label);
-  plan.legend = {
+  const formeln: Record<string, string> = {
+    KFZ: "KFZ = Pkw + Lkw + Lz + Bus + Krad",
+    SV: "SV = Lkw + Lz + Bus",
+    GV: "GV = Lkw + Lz",
+  };
+  return {
     zeitraum: {
       text: anzeige
         .zeitauswahlAndAdditionalZeitblockWhenSpitzenstundeIsChosenForZaehlstelle
@@ -159,22 +187,32 @@ watchEffect(() => {
     },
     zaehlwert: zaehlzeit.value,
     verkehrsart: labels.join(" / "),
+    verkehrsartFormel1: formeln[labels[0]],
+    verkehrsartFormel2: formeln[labels[1]],
+    verkehrsartFormel3: formeln[labels[2]],
   };
-  for (const nummer of KNOTENARM_NUMBERS)
-    Reflect.set(plan, `arm${nummer}`, createArm(nummer));
+});
+const scale = computed(() => {
+  const max = Math.max(
+    0,
+    ...arms.value.flatMap((arm) =>
+      (arm?.movements ?? []).map((movement) => movement.trafficCount.kfz ?? 0)
+    )
+  );
+  return max > 0 ? { half: max / 2, max } : undefined;
 });
 
-let unmounted = false;
-onMounted(async () => {
-  store.setSizeBelastungsplanSvg(parseInt(size.value));
-  store.setMaxSizeBelastungsplanSvg(maxSize.value);
-  store.setMinSizeBelastungsplanSvg(minSize.value);
-  await customElements.whenDefined("kreuzung-belastungsplan");
-  if (!unmounted) ready.value = true;
-});
-onBeforeUnmount(() => {
-  unmounted = true;
-});
+watch(
+  [minSize, maxSize],
+  ([min, max]) => {
+    store.setMinSizeBelastungsplanSvg(min);
+    store.setMaxSizeBelastungsplanSvg(max);
+    if (store.getSizeBelastungsplanSvg < min) {
+      store.setSizeBelastungsplanSvg(Math.ceil(min));
+    }
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>

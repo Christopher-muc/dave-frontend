@@ -8,20 +8,21 @@
 </template>
 
 <script setup lang="ts">
-import type LadeBelastungsplanQuDTO from "@/types/zaehlung/zaehldaten/LadeBelastungsplanQuDTO";
+import type { LadeBelastungsplanQuDTO } from "@/api/client";
 import type { QuBelastungsplan } from "belastungsplan/qu";
 
 import { KNOTENARM_NUMBERS, QU_ALLOWED_MOVEMENTS } from "belastungsplan/qu";
 import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
 import { useDisplay } from "vuetify";
 
+import { Himmelsrichtung, Zaehldauer, Zeitblock } from "@/api/client";
 import { BelastungsplanConstants } from "@/components/zaehlstelle/charts/BelastungsplanConstants";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Himmelsrichtung from "@/types/enum/Himmelsrichtung";
-import Zaehldauer from "@/types/enum/Zaehldauer";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
-import Zeitblock, { zeitblockInfo } from "@/types/enum/Zeitblock";
-import { zeitblockStuendlichInfo } from "@/types/enum/ZeitblockStuendlich";
+import {
+  zeitblockInfo,
+  zeitblockStuendlichInfo,
+} from "@/types/enum/ZeitblockText";
 import { useBelastungsplanAnzeigeUtils } from "@/util/BelastungsplanAnzeigeUtils";
 import { useDateUtils } from "@/util/DateUtils";
 import { useQu } from "@/util/QuUtils";
@@ -55,8 +56,8 @@ const size = computed(
 const zaehlzeit = computed(() => {
   switch (optionen.value.zeitauswahl) {
     case Zeitauswahl.TAGESWERT:
-      return zaehlung.value.zaehldauer === Zaehldauer.DAUER_24_STUNDEN
-        ? (zeitblockInfo.get(Zeitblock.ZB_00_24)?.title ?? "")
+      return zaehlung.value.zaehldauer === Zaehldauer.Dauer24Stunden
+        ? (zeitblockInfo.get(Zeitblock.Zb0024)?.title ?? "")
         : "hochgerechnet";
     case Zeitauswahl.BLOCK:
       return zeitblockInfo.get(optionen.value.zeitblock)?.title ?? "";

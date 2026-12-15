@@ -1,0 +1,251 @@
+{
+  "metadata": {},
+  "legend": {},
+  "showNorthArrow": false,
+  "size": "100%",
+  "centerColor": "#1565C0",
+  "armColor": "#1565C0",
+  "inactiveArmColor": "#EEEEEE",
+  "activeMovementColor": "#D50000",
+  "inactiveMovementColor": "#9E9E9E",
+  "arm1": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "W",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "W",
+        "direction": "AUS"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "O",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "O",
+        "direction": "AUS"
+      }
+    ]
+  },
+  "arm2": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "N",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "N",
+        "direction": "AUS"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "S",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "S",
+        "direction": "AUS"
+      }
+    ]
+  },
+  "arm3": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "W",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "W",
+        "direction": "AUS"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "O",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "O",
+        "direction": "AUS"
+      }
+    ]
+  },
+  "arm4": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "N",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "N",
+        "direction": "AUS"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "S",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "S",
+        "direction": "AUS"
+      }
+    ]
+  },
+  "arm5": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "NW",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "NW",
+        "direction": "AUS"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "SO",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "SO",
+        "direction": "AUS"
+      }
+    ]
+  },
+  "arm6": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "NO",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "NO",
+        "direction": "AUS"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "SW",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "SW",
+        "direction": "AUS"
+      }
+    ]
+  },
+  "arm7": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "NW",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "NW",
+        "direction": "AUS"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "SO",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "SO",
+        "direction": "AUS"
+      }
+    ]
+  },
+  "arm8": {
+    "visible": true,
+    "active": true,
+    "movements": [
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "NO",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "NO",
+        "direction": "AUS"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "SW",
+        "direction": "EIN"
+      },
+      {
+        "visible": true,
+        "active": true,
+        "compassDirection": "SW",
+        "direction": "AUS"
+      }
+    ]
+  }
+}

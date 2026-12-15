@@ -1,0 +1,718 @@
+{
+  "metadata": {
+    "zaehlstelle": "26106",
+    "stadtbezirk": "München",
+    "datum": "26.10.2026"
+  },
+  "legend": {
+    "zeitraum": "07:00 – 19:00",
+    "zaehlwert": "Fahrzeuge",
+    "verkehrsart": "Kfz",
+    "verkehrsartFormel1": "Kfz",
+    "verkehrsartFormel2": "SV",
+    "verkehrsartFormel3": "GV"
+  },
+  "showNorthArrow": true,
+  "size": "100%",
+  "arm1": {
+    "streetName": {
+      "middle": "Nordstraße"
+    },
+    "totalTrafficCount": {
+      "kfz": 4920,
+      "sv": 492,
+      "gv": 235
+    },
+    "incomingTrafficCount": {
+      "kfz": 2410,
+      "sv": 241,
+      "gv": 109
+    },
+    "outgoingTrafficCount": {
+      "kfz": 2510,
+      "sv": 251,
+      "gv": 126
+    },
+    "movements": [
+      {
+        "to": 1,
+        "trafficCount": {
+          "kfz": 20,
+          "sv": 2,
+          "gv": 1
+        }
+      },
+      {
+        "to": 2,
+        "trafficCount": {
+          "kfz": 320,
+          "sv": 32,
+          "gv": 16
+        }
+      },
+      {
+        "to": 3,
+        "trafficCount": {
+          "kfz": 680,
+          "sv": 68,
+          "gv": 34
+        }
+      },
+      {
+        "to": 4,
+        "trafficCount": {
+          "kfz": 740,
+          "sv": 74,
+          "gv": 37
+        }
+      },
+      {
+        "to": 5,
+        "trafficCount": {
+          "kfz": 160,
+          "sv": 16,
+          "gv": 8
+        }
+      },
+      {
+        "to": 6,
+        "trafficCount": {
+          "kfz": 210,
+          "sv": 21,
+          "gv": 11
+        }
+      },
+      {
+        "to": 7,
+        "trafficCount": {
+          "kfz": 120,
+          "sv": 12,
+          "gv": 6
+        }
+      },
+      {
+        "to": 8,
+        "trafficCount": {
+          "kfz": 260,
+          "sv": 26,
+          "gv": 13
+        }
+      }
+    ]
+  },
+  "arm2": {
+    "streetName": {
+      "middle": "Oststraße"
+    },
+    "totalTrafficCount": {
+      "kfz": 4800,
+      "sv": 480,
+      "gv": 243
+    },
+    "incomingTrafficCount": {
+      "kfz": 2420,
+      "sv": 242,
+      "gv": 122
+    },
+    "outgoingTrafficCount": {
+      "kfz": 2380,
+      "sv": 238,
+      "gv": 121
+    },
+    "movements": [
+      {
+        "to": 1,
+        "trafficCount": {
+          "kfz": 450,
+          "sv": 45,
+          "gv": 23
+        }
+      },
+      {
+        "to": 2,
+        "trafficCount": {
+          "kfz": 20,
+          "sv": 2,
+          "gv": 1
+        }
+      },
+      {
+        "to": 3,
+        "trafficCount": {
+          "kfz": 540,
+          "sv": 54,
+          "gv": 27
+        }
+      },
+      {
+        "to": 4,
+        "trafficCount": {
+          "kfz": 690,
+          "sv": 69,
+          "gv": 35
+        }
+      },
+      {
+        "to": 5,
+        "trafficCount": {
+          "kfz": 230,
+          "sv": 23,
+          "gv": 12
+        }
+      },
+      {
+        "to": 6,
+        "trafficCount": {
+          "kfz": 120,
+          "sv": 12,
+          "gv": 6
+        }
+      },
+      {
+        "to": 7,
+        "trafficCount": {
+          "kfz": 180,
+          "sv": 18,
+          "gv": 9
+        }
+      },
+      {
+        "to": 8,
+        "trafficCount": {
+          "kfz": 150,
+          "sv": 15,
+          "gv": 8
+        }
+      }
+    ]
+  },
+  "arm3": {
+    "streetName": {
+      "middle": "Südstraße"
+    },
+    "totalTrafficCount": {
+      "kfz": 4700,
+      "sv": 470,
+      "gv": 238
+    },
+    "incomingTrafficCount": {
+      "kfz": 2590,
+      "sv": 259,
+      "gv": 130
+    },
+    "outgoingTrafficCount": {
+      "kfz": 2110,
+      "sv": 211,
+      "gv": 108
+    },
+    "movements": [
+      {
+        "to": 1,
+        "trafficCount": {
+          "kfz": 150,
+          "sv": 15,
+          "gv": 8
+        }
+      },
+      {
+        "to": 2,
+        "trafficCount": {
+          "kfz": 340,
+          "sv": 34,
+          "gv": 17
+        }
+      },
+      {
+        "to": 3,
+        "trafficCount": {
+          "kfz": 20,
+          "sv": 2,
+          "gv": 1
+        }
+      },
+      {
+        "to": 4,
+        "trafficCount": {
+          "kfz": 610,
+          "sv": 61,
+          "gv": 31
+        }
+      },
+      {
+        "to": 5,
+        "trafficCount": {
+          "kfz": 110,
+          "sv": 11,
+          "gv": 6
+        }
+      },
+      {
+        "to": 6,
+        "trafficCount": {
+          "kfz": 200,
+          "sv": 20,
+          "gv": 10
+        }
+      },
+      {
+        "to": 7,
+        "trafficCount": {
+          "kfz": 430,
+          "sv": 43,
+          "gv": 22
+        }
+      },
+      {
+        "to": 8,
+        "trafficCount": {
+          "kfz": 250,
+          "sv": 25,
+          "gv": 13
+        }
+      }
+    ]
+  },
+  "arm4": {
+    "streetName": {
+      "middle": "Weststraße"
+    },
+    "totalTrafficCount": {
+      "kfz": 5720,
+      "sv": 572,
+      "gv": 288
+    },
+    "incomingTrafficCount": {
+      "kfz": 2720,
+      "sv": 272,
+      "gv": 138
+    },
+    "outgoingTrafficCount": {
+      "kfz": 3000,
+      "sv": 300,
+      "gv": 150
+    },
+    "movements": [
+      {
+        "to": 1,
+        "trafficCount": {
+          "kfz": 820,
+          "sv": 82,
+          "gv": 41
+        }
+      },
+      {
+        "to": 2,
+        "trafficCount": {
+          "kfz": 920,
+          "sv": 92,
+          "gv": 46
+        }
+      },
+      {
+        "to": 3,
+        "trafficCount": {
+          "kfz": 540,
+          "sv": 54,
+          "gv": 27
+        }
+      },
+      {
+        "to": 4,
+        "trafficCount": {
+          "kfz": 20,
+          "sv": 2,
+          "gv": 1
+        }
+      },
+      {
+        "to": 5,
+        "trafficCount": {
+          "kfz": 260,
+          "sv": 26,
+          "gv": 13
+        }
+      },
+      {
+        "to": 6,
+        "trafficCount": {
+          "kfz": 180,
+          "sv": 18,
+          "gv": 9
+        }
+      },
+      {
+        "to": 7,
+        "trafficCount": {
+          "kfz": 120,
+          "sv": 12,
+          "gv": 6
+        }
+      },
+      {
+        "to": 8,
+        "trafficCount": {
+          "kfz": 140,
+          "sv": 14,
+          "gv": 7
+        }
+      }
+    ]
+  },
+  "arm5": {
+    "streetName": {
+      "middle": "Nordoststraße"
+    },
+    "totalTrafficCount": {
+      "kfz": 4050,
+      "sv": 405,
+      "gv": 205
+    },
+    "incomingTrafficCount": {
+      "kfz": 1990,
+      "sv": 199,
+      "gv": 101
+    },
+    "outgoingTrafficCount": {
+      "kfz": 2060,
+      "sv": 206,
+      "gv": 104
+    },
+    "movements": [
+      {
+        "to": 1,
+        "trafficCount": {
+          "kfz": 120,
+          "sv": 12,
+          "gv": 6
+        }
+      },
+      {
+        "to": 2,
+        "trafficCount": {
+          "kfz": 260,
+          "sv": 26,
+          "gv": 13
+        }
+      },
+      {
+        "to": 3,
+        "trafficCount": {
+          "kfz": 180,
+          "sv": 18,
+          "gv": 9
+        }
+      },
+      {
+        "to": 4,
+        "trafficCount": {
+          "kfz": 220,
+          "sv": 22,
+          "gv": 11
+        }
+      },
+      {
+        "to": 5,
+        "trafficCount": {
+          "kfz": 20,
+          "sv": 2,
+          "gv": 1
+        }
+      },
+      {
+        "to": 6,
+        "trafficCount": {
+          "kfz": 380,
+          "sv": 38,
+          "gv": 19
+        }
+      },
+      {
+        "to": 7,
+        "trafficCount": {
+          "kfz": 570,
+          "sv": 57,
+          "gv": 29
+        }
+      },
+      {
+        "to": 8,
+        "trafficCount": {
+          "kfz": 310,
+          "sv": 31,
+          "gv": 16
+        }
+      }
+    ]
+  },
+  "arm6": {
+    "streetName": {
+      "middle": "Südoststraße"
+    },
+    "totalTrafficCount": {
+      "kfz": 3600,
+      "sv": 360,
+      "gv": 183
+    },
+    "incomingTrafficCount": {
+      "kfz": 1540,
+      "sv": 154,
+      "gv": 78
+    },
+    "outgoingTrafficCount": {
+      "kfz": 2060,
+      "sv": 206,
+      "gv": 105
+    },
+    "movements": [
+      {
+        "to": 1,
+        "trafficCount": {
+          "kfz": 260,
+          "sv": 26,
+          "gv": 13
+        }
+      },
+      {
+        "to": 2,
+        "trafficCount": {
+          "kfz": 170,
+          "sv": 17,
+          "gv": 9
+        }
+      },
+      {
+        "to": 3,
+        "trafficCount": {
+          "kfz": 210,
+          "sv": 21,
+          "gv": 11
+        }
+      },
+      {
+        "to": 4,
+        "trafficCount": {
+          "kfz": 130,
+          "sv": 13,
+          "gv": 7
+        }
+      },
+      {
+        "to": 5,
+        "trafficCount": {
+          "kfz": 440,
+          "sv": 44,
+          "gv": 22
+        }
+      },
+      {
+        "to": 6,
+        "trafficCount": {
+          "kfz": 20,
+          "sv": 2,
+          "gv": 1
+        }
+      },
+      {
+        "to": 7,
+        "trafficCount": {
+          "kfz": 650,
+          "sv": 65,
+          "gv": 33
+        }
+      },
+      {
+        "to": 8,
+        "trafficCount": {
+          "kfz": 180,
+          "sv": 18,
+          "gv": 9
+        }
+      }
+    ]
+  },
+  "arm7": {
+    "streetName": {
+      "middle": "Südweststraße"
+    },
+    "totalTrafficCount": {
+      "kfz": 4690,
+      "sv": 469,
+      "gv": 238
+    },
+    "incomingTrafficCount": {
+      "kfz": 2600,
+      "sv": 260,
+      "gv": 132
+    },
+    "outgoingTrafficCount": {
+      "kfz": 2090,
+      "sv": 209,
+      "gv": 106
+    },
+    "movements": [
+      {
+        "to": 1,
+        "trafficCount": {
+          "kfz": 160,
+          "sv": 16,
+          "gv": 8
+        }
+      },
+      {
+        "to": 2,
+        "trafficCount": {
+          "kfz": 210,
+          "sv": 21,
+          "gv": 11
+        }
+      },
+      {
+        "to": 3,
+        "trafficCount": {
+          "kfz": 120,
+          "sv": 12,
+          "gv": 6
+        }
+      },
+      {
+        "to": 4,
+        "trafficCount": {
+          "kfz": 100,
+          "sv": 10,
+          "gv": 5
+        }
+      },
+      {
+        "to": 5,
+        "trafficCount": {
+          "kfz": 520,
+          "sv": 52,
+          "gv": 26
+        }
+      },
+      {
+        "to": 6,
+        "trafficCount": {
+          "kfz": 270,
+          "sv": 27,
+          "gv": 14
+        }
+      },
+      {
+        "to": 7,
+        "trafficCount": {
+          "kfz": 20,
+          "sv": 2,
+          "gv": 1
+        }
+      },
+      {
+        "to": 8,
+        "trafficCount": {
+          "kfz": 690,
+          "sv": 69,
+          "gv": 35
+        }
+      }
+    ]
+  },
+  "arm8": {
+    "streetName": {
+      "middle": "Nordweststraße"
+    },
+    "totalTrafficCount": {
+      "kfz": 4060,
+      "sv": 406,
+      "gv": 194
+    },
+    "incomingTrafficCount": {
+      "kfz": 2000,
+      "sv": 200,
+      "gv": 102
+    },
+    "outgoingTrafficCount": {
+      "kfz": 2060,
+      "sv": 206,
+      "gv": 92
+    },
+    "movements": [
+      {
+        "to": 1,
+        "trafficCount": {
+          "kfz": 430,
+          "sv": 43,
+          "gv": {
+            "text": 9,
+            "bold": true,
+            "color": "green"
+          }
+        }
+      },
+      {
+        "to": 2,
+        "trafficCount": {
+          "kfz": 180,
+          "sv": 18,
+          "gv": 9
+        }
+      },
+      {
+        "to": 3,
+        "trafficCount": {
+          "kfz": 300,
+          "sv": 30,
+          "gv": 15
+        }
+      },
+      {
+        "to": 4,
+        "trafficCount": {
+          "kfz": 210,
+          "sv": 21,
+          "gv": 11
+        }
+      },
+      {
+        "to": 5,
+        "trafficCount": {
+          "kfz": 250,
+          "sv": 25,
+          "gv": 13
+        }
+      },
+      {
+        "to": 6,
+        "trafficCount": {
+          "kfz": 160,
+          "sv": 16,
+          "gv": 8
+        }
+      },
+      {
+        "to": 7,
+        "trafficCount": {
+          "kfz": 510,
+          "sv": 51,
+          "gv": 26
+        }
+      },
+      {
+        "to": 8,
+        "trafficCount": {
+          "kfz": 20,
+          "sv": 2,
+          "gv": 1
+        }
+      }
+    ]
+  },
+  "scale": {
+    "half": 500,
+    "max": 1000
+  },
+  "lineGap": 3,
+  "maxLineWidth": 20,
+  "showShadow": true,
+  "shadowColor": "#e0e0e0",
+  "shadowOpacity": 0.5
+}

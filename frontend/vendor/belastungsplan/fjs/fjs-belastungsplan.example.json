@@ -1,0 +1,496 @@
+{
+  "metadata": {
+    "zaehlstelle": "26106",
+    "stadtbezirk": "München",
+    "datum": "26.10.2026"
+  },
+  "legend": {
+    "zeitraum": "07:00 – 19:00",
+    "zaehlwert": "1200",
+    "verkehrsart": "Radverkehr"
+  },
+  "showNorthArrow": true,
+  "size": "100%",
+  "centerColor": "#1565C0",
+  "armColor": "#1565C0",
+  "arm1": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 1",
+      "below": "München"
+    },
+    "movements": [
+      {
+        "visible": true,
+        "compassDirection": "W",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "W",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "O",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "O",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      }
+    ],
+    "totalTrafficCount": 400,
+    "trafficCountsBySide": {
+      "W": 200,
+      "O": 200
+    }
+  },
+  "arm2": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 2",
+      "below": "München"
+    },
+    "movements": [
+      {
+        "visible": true,
+        "compassDirection": "N",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "N",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "S",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "S",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      }
+    ],
+    "totalTrafficCount": 400,
+    "trafficCountsBySide": {
+      "N": 200,
+      "S": 200
+    }
+  },
+  "arm3": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 3",
+      "below": "München"
+    },
+    "movements": [
+      {
+        "visible": true,
+        "compassDirection": "W",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "W",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "O",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "O",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      }
+    ],
+    "totalTrafficCount": 400,
+    "trafficCountsBySide": {
+      "W": 200,
+      "O": 200
+    }
+  },
+  "arm4": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 4",
+      "below": "München"
+    },
+    "movements": [
+      {
+        "visible": true,
+        "compassDirection": "N",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "N",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "S",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "S",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      }
+    ],
+    "totalTrafficCount": 400,
+    "trafficCountsBySide": {
+      "N": 200,
+      "S": 200
+    }
+  },
+  "arm5": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 5",
+      "below": "München"
+    },
+    "movements": [
+      {
+        "visible": true,
+        "compassDirection": "NW",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "NW",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "SO",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "SO",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      }
+    ],
+    "totalTrafficCount": 400,
+    "trafficCountsBySide": {
+      "NW": 200,
+      "SO": 200
+    }
+  },
+  "arm6": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 6",
+      "below": "München"
+    },
+    "movements": [
+      {
+        "visible": true,
+        "compassDirection": "NO",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "NO",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "SW",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "SW",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      }
+    ],
+    "totalTrafficCount": 400,
+    "trafficCountsBySide": {
+      "NO": 200,
+      "SW": 200
+    }
+  },
+  "arm7": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 7",
+      "below": "München"
+    },
+    "movements": [
+      {
+        "visible": true,
+        "compassDirection": "NW",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "NW",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "SO",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "SO",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      }
+    ],
+    "totalTrafficCount": 400,
+    "trafficCountsBySide": {
+      "NW": 200,
+      "SO": 200
+    }
+  },
+  "arm8": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 8",
+      "below": "München"
+    },
+    "movements": [
+      {
+        "visible": true,
+        "compassDirection": "NO",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "NO",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "SW",
+        "direction": "EIN",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      },
+      {
+        "visible": true,
+        "compassDirection": "SW",
+        "direction": "AUS",
+        "color": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        }
+      }
+    ],
+    "totalTrafficCount": 400,
+    "trafficCountsBySide": {
+      "NO": 200,
+      "SW": 200
+    }
+  }
+}

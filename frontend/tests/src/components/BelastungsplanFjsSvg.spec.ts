@@ -2,11 +2,9 @@ import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { nextTick, reactive, ref } from "vue";
 
+import { Bewegungsrichtung, Himmelsrichtung, Zaehldauer } from "@/api/client";
 import BelastungsplanFjsSvg from "@/components/zaehlstelle/charts/BelastungsplanFjsSvg.vue";
 import BelastungsplanTyp from "@/types/enum/BelastungsplanTyp";
-import Bewegungsrichtung from "@/types/enum/Bewegungsrichtung";
-import Himmelsrichtung from "@/types/enum/Himmelsrichtung";
-import Zaehldauer from "@/types/enum/Zaehldauer";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 
 vi.mock("vuetify", () => ({
@@ -28,12 +26,12 @@ vi.mock("@/util/DateUtils", () => ({
 const movement = {
   knotenarm: 1,
   strassenseite: Himmelsrichtung.W,
-  richtung: Bewegungsrichtung.EIN,
+  richtung: Bewegungsrichtung.Ein,
 };
 const store = reactive({
   getAktiveZaehlung: {
     datum: "2026-11-26",
-    zaehldauer: Zaehldauer.DAUER_24_STUNDEN,
+    zaehldauer: Zaehldauer.Dauer24Stunden,
     knotenarme: [{ nummer: 1, strassenname: "Leopoldstraße" }],
     laengsverkehr: [movement],
   },
@@ -82,7 +80,7 @@ describe("BelastungsplanFjsSvg", () => {
                     strassenseite: Himmelsrichtung.W,
                     sumStrassenseite: 42,
                     valuesLaengsverkehre: [
-                      { richtung: Bewegungsrichtung.EIN, value: 42 },
+                      { richtung: Bewegungsrichtung.Ein, value: 42 },
                     ],
                   },
                 ],

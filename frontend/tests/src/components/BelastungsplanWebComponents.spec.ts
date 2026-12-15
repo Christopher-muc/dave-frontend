@@ -2,13 +2,16 @@ import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { reactive, ref } from "vue";
 
+import {
+  Bewegungsrichtung,
+  Himmelsrichtung,
+  Zaehlart,
+  Zaehldauer,
+} from "@/api/client";
 import BelastungsplanKreuzungWebComponent from "@/components/zaehlstelle/charts/BelastungsplanKreuzungWebComponent.vue";
 import BelastungsplanQuSvg from "@/components/zaehlstelle/charts/BelastungsplanQuSvg.vue";
-import KnotenverkehrWebComponent from "@/components/zaehlstelle/charts/KnotenverkehrWebComponent.vue";
-import Bewegungsrichtung from "@/types/enum/Bewegungsrichtung";
-import Himmelsrichtung from "@/types/enum/Himmelsrichtung";
-import Zaehlart from "@/types/enum/Zaehlart";
-import Zaehldauer from "@/types/enum/Zaehldauer";
+import BelastungsplanSchematischeUebersicht from "@/components/zaehlstelle/charts/BelastungsplanSchematischeUebersicht.vue";
+import VerkehrsbeziehungenPanel from "@/components/zaehlstelle/optionsmenue/panels/VerkehrsbeziehungenPanel.vue";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
 
 vi.mock("vuetify", () => ({
@@ -30,14 +33,14 @@ vi.mock("@/util/DateUtils", () => ({
 const laengsverkehr = {
   knotenarm: 1,
   strassenseite: Himmelsrichtung.W,
-  richtung: Bewegungsrichtung.EIN,
+  richtung: Bewegungsrichtung.Ein,
 };
 const querung = { knotenarm: 1, richtung: Himmelsrichtung.O };
 const store = reactive({
   getAktiveZaehlung: {
     datum: "2026-11-26",
-    zaehlart: Zaehlart.QU,
-    zaehldauer: Zaehldauer.DAUER_24_STUNDEN,
+    zaehlart: Zaehlart.Qu as Zaehlart,
+    zaehldauer: Zaehldauer.Dauer24Stunden,
     knotenarme: [
       { nummer: 1, strassenname: "Leopoldstraße" },
       { nummer: 2, strassenname: "Ring" },
@@ -92,7 +95,8 @@ afterEach(() => {
   delete (SVGElement.prototype as unknown as Record<string, unknown>).cy;
   delete (SVGSVGElement.prototype as unknown as Record<string, unknown>)
     .viewBox;
-  store.getAktiveZaehlung.zaehlart = Zaehlart.QU;
+  store.getAktiveZaehlung.zaehlart = Zaehlart.Qu;
+  store.getSizeBelastungsplanSvg = 600;
 });
 
 describe("Belastungsplan-Webkomponenten", () => {
@@ -136,10 +140,19 @@ describe("Belastungsplan-Webkomponenten", () => {
   });
 
   it("übernimmt Klicks auf FJS- und QU-Bewegungen in die Filterauswahl", async () => {
-    const wrapper = mount(KnotenverkehrWebComponent, {
+    const wrapper = mount(VerkehrsbeziehungenPanel, {
       attachTo: document.body,
-      global,
-      props: { height: "500", modelValue: store.getFilteroptions as never },
+      global: {
+        stubs: {
+          ...global.stubs,
+          VExpansionPanel: { template: "<div><slot /></div>" },
+          VExpansionPanelTitle: { template: "<div><slot /></div>" },
+          VExpansionPanelText: { template: "<div><slot /></div>" },
+          VIcon: true,
+          PanelHeader: true,
+        },
+      },
+      props: { modelValue: store.getFilteroptions as never },
     });
     let plan: HTMLElement = wrapper.find("qu-belastungsplan-clickable").element;
     await vi.waitFor(() =>
@@ -159,7 +172,7 @@ describe("Belastungsplan-Webkomponenten", () => {
           ?.at(-1)?.[0] as typeof store.getFilteroptions
       ).chosenQuerungsverkehre
     ).toEqual([]);
-    store.getAktiveZaehlung.zaehlart = Zaehlart.FJS;
+    store.getAktiveZaehlung.zaehlart = Zaehlart.Fjs;
     await vi.waitFor(() =>
       expect(wrapper.find("fjs-belastungsplan-clickable").exists()).toBe(true)
     );
@@ -183,14 +196,14 @@ describe("Belastungsplan-Webkomponenten", () => {
   });
 
   it("exportiert die Auswahl als nicht interaktive schematische Übersicht", async () => {
-    const wrapper = mount(KnotenverkehrWebComponent, {
+    const wrapper = mount(BelastungsplanSchematischeUebersicht, {
       attachTo: document.body,
       global,
       props: {
-        height: "500",
-        modelValue: store.getFilteroptions as never,
-        interactive: false,
-        schematic: true,
+        dimension: "500",
+        data: { belastungsplanTyp: "QU" } as never,
+        options: store.getFilteroptions as never,
+        drawSchematischeUebersicht: true,
       },
     });
     const plan = wrapper.find("qu-belastungsplan-clickable").element;
@@ -207,6 +220,9 @@ describe("Belastungsplan-Webkomponenten", () => {
       )!
       .dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    await wrapper.setProps({ data: { belastungsplanTyp: "FJS" } as never });
+    expect(wrapper.find("qu-belastungsplan-clickable").exists()).toBe(false);
+    expect(wrapper.find("fjs-belastungsplan-clickable").exists()).toBe(true);
     wrapper.unmount();
   });
 
@@ -235,19 +251,69 @@ describe("Belastungsplan-Webkomponenten", () => {
     const wrapper = mount(BelastungsplanKreuzungWebComponent, {
       attachTo: document.body,
       global,
-      props: { data: { value1, value2: empty, value3: empty } as never },
+      props: {
+        dimension: "80.5vh",
+        data: {
+          streets: ["Hauptweg", "Ring"],
+          value1,
+          value2: empty,
+          value3: empty,
+        } as never,
+      },
     });
     const plan = wrapper.find("kreuzung-belastungsplan")
       .element as HTMLElement & {
       arm1: { movements: { to: number; trafficCount: { kfz: number } }[] };
+      size: string;
+      metadata: { zaehlstelle: { text: string } };
+      scale: { half: number; max: number };
     };
     await vi.waitFor(() =>
       expect(plan.arm1?.movements[0]?.trafficCount.kfz).toBe(42)
     );
     expect(plan.arm1.movements[0].to).toBe(2);
+    expect(plan.size).toBe("644px");
+    expect(plan.style.width).toBe("644px");
+    expect(store.setMinSizeBelastungsplanSvg).toHaveBeenCalledWith(644);
+    expect(plan.metadata.zaehlstelle.text).toBe("Zählstelle 26106");
+    expect(plan.scale).toEqual({ half: 21, max: 42 });
     await vi.waitFor(() =>
       expect(wrapper.emitted("print")?.at(-1)?.[0]).toBeInstanceOf(Blob)
     );
+    expect(
+      plan.shadowRoot?.querySelector("#kreuzung_movement_1_to_2_count_kfz")
+        ?.textContent
+    ).toBe("42");
+    expect(
+      plan.shadowRoot?.querySelector("#legend_zaehlstelle")?.textContent
+    ).toBe("Zählstelle 26106");
+    expect(
+      plan.shadowRoot?.querySelector("#kreuzung_arm_1_street_name_middle")
+        ?.textContent
+    ).toBe("Hauptweg");
+    store.getSizeBelastungsplanSvg = 800;
+    await wrapper.setProps({
+      data: {
+        streets: ["Hauptweg", "Ring"],
+        value1: {
+          ...value1,
+          values: [
+            [0, 84],
+            [5, 0],
+          ],
+        },
+        value2: empty,
+        value3: empty,
+      } as never,
+    });
+    await vi.waitFor(() => {
+      expect(plan.size).toBe("800px");
+      expect(plan.scale).toEqual({ half: 42, max: 84 });
+      expect(
+        plan.shadowRoot?.querySelector("#kreuzung_movement_1_to_2_count_kfz")
+          ?.textContent
+      ).toBe("84");
+    });
     wrapper.unmount();
   });
 });

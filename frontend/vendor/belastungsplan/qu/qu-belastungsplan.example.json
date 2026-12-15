@@ -1,0 +1,288 @@
+{
+  "metadata": {
+    "zaehlstelle": "26106",
+    "stadtbezirk": "München",
+    "datum": "26.10.2026"
+  },
+  "legend": {
+    "zeitraum": "07:00 – 19:00",
+    "zaehlwert": "1200",
+    "verkehrsart": "Fußverkehr"
+  },
+  "showNorthArrow": true,
+  "size": "100%",
+  "centerColor": "#1565C0",
+  "armColor": "#1565C0",
+  "arm1": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 1",
+      "below": "München"
+    },
+    "totalTrafficCount": 200,
+    "movements": [
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "W",
+        "to": "O"
+      },
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "O",
+        "to": "W"
+      }
+    ]
+  },
+  "arm2": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 2",
+      "below": "München"
+    },
+    "totalTrafficCount": 200,
+    "movements": [
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "N",
+        "to": "S"
+      },
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "S",
+        "to": "N"
+      }
+    ]
+  },
+  "arm3": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 3",
+      "below": "München"
+    },
+    "totalTrafficCount": 200,
+    "movements": [
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "W",
+        "to": "O"
+      },
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "O",
+        "to": "W"
+      }
+    ]
+  },
+  "arm4": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 4",
+      "below": "München"
+    },
+    "totalTrafficCount": 200,
+    "movements": [
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "N",
+        "to": "S"
+      },
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "S",
+        "to": "N"
+      }
+    ]
+  },
+  "arm5": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 5",
+      "below": "München"
+    },
+    "totalTrafficCount": 200,
+    "movements": [
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "NW",
+        "to": "SO"
+      },
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "SO",
+        "to": "NW"
+      }
+    ]
+  },
+  "arm6": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 6",
+      "below": "München"
+    },
+    "totalTrafficCount": 200,
+    "movements": [
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "NO",
+        "to": "SW"
+      },
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "SW",
+        "to": "NO"
+      }
+    ]
+  },
+  "arm7": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 7",
+      "below": "München"
+    },
+    "totalTrafficCount": 200,
+    "movements": [
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "NW",
+        "to": "SO"
+      },
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "SO",
+        "to": "NW"
+      }
+    ]
+  },
+  "arm8": {
+    "visible": true,
+    "color": "#1565C0",
+    "streetName": {
+      "above": "Musterstraße",
+      "middle": "Knotenarm 8",
+      "below": "München"
+    },
+    "totalTrafficCount": 200,
+    "movements": [
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "NO",
+        "to": "SW"
+      },
+      {
+        "visible": true,
+        "stroke": "#D50000",
+        "trafficCount": {
+          "text": 100,
+          "bold": true,
+          "color": "#000000"
+        },
+        "from": "SW",
+        "to": "NO"
+      }
+    ]
+  }
+}

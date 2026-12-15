@@ -51,6 +51,16 @@ export default defineConfig({
     extensions: [".js", ".json", ".jsx", ".mjs", ".ts", ".tsx", ".vue"],
   },
   server: {
-    port: 8081,
+    port: 8082,
+    proxy: {
+      "/api/dave-backend-service": {
+        target: "http://localhost:50001",
+        changeOrigin: true,
+        rewrite: (path) =>
+            path.replace(/^\/api\/dave-backend-service/, ""),
+      },
+    },
   },
+
 });
+

@@ -8,22 +8,27 @@
 </template>
 
 <script setup lang="ts">
+import type { LadeBelastungsplanFjsDTO } from "@/api/client";
 import type { StartEndeUhrzeitIntervalls } from "@/types/zaehlung/StartEndeUhrzeitIntervalls";
-import type LadeBelastungsplanFjsDTO from "@/types/zaehlung/zaehldaten/LadeBelastungsplanFjsDTO";
 import type { FjsBelastungsplan } from "belastungsplan/fjs";
 
 import { CompassDirection, FjsDirection } from "belastungsplan/fjs";
 import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
 import { useDisplay } from "vuetify";
 
+import {
+  Bewegungsrichtung,
+  Himmelsrichtung,
+  Zaehldauer,
+  Zeitblock,
+} from "@/api/client";
 import { BelastungsplanConstants } from "@/components/zaehlstelle/charts/BelastungsplanConstants";
 import { useZaehlstelleStore } from "@/store/ZaehlstelleStore";
-import Bewegungsrichtung from "@/types/enum/Bewegungsrichtung";
-import Himmelsrichtung from "@/types/enum/Himmelsrichtung";
-import Zaehldauer from "@/types/enum/Zaehldauer";
 import Zeitauswahl from "@/types/enum/Zeitauswahl";
-import Zeitblock, { zeitblockInfo } from "@/types/enum/Zeitblock";
-import { zeitblockStuendlichInfo } from "@/types/enum/ZeitblockStuendlich";
+import {
+  zeitblockInfo,
+  zeitblockStuendlichInfo,
+} from "@/types/enum/ZeitblockText";
 import { useBelastungsplanAnzeigeUtils } from "@/util/BelastungsplanAnzeigeUtils";
 import { useDateUtils } from "@/util/DateUtils";
 import { useFjs } from "@/util/FjsUtils";
@@ -65,8 +70,8 @@ const size = computed(
 
 const zaehlzeit = computed(() => {
   if (optionen.value.zeitauswahl === Zeitauswahl.TAGESWERT) {
-    return activeZaehlung.value.zaehldauer === Zaehldauer.DAUER_24_STUNDEN
-      ? zeitblockInfo.get(Zeitblock.ZB_00_24)?.title
+    return activeZaehlung.value.zaehldauer === Zaehldauer.Dauer24Stunden
+      ? zeitblockInfo.get(Zeitblock.Zb0024)?.title
       : "hochgerechnet";
   }
   if (optionen.value.zeitauswahl === Zeitauswahl.BLOCK) {
@@ -90,19 +95,19 @@ function toCompassDirection(side: Himmelsrichtung): CompassDirection {
   switch (side) {
     case Himmelsrichtung.N:
       return CompassDirection.North;
-    case Himmelsrichtung.NO:
+    case Himmelsrichtung.No:
       return CompassDirection.Northeast;
     case Himmelsrichtung.O:
       return CompassDirection.East;
-    case Himmelsrichtung.SO:
+    case Himmelsrichtung.So:
       return CompassDirection.Southeast;
     case Himmelsrichtung.S:
       return CompassDirection.South;
-    case Himmelsrichtung.SW:
+    case Himmelsrichtung.Sw:
       return CompassDirection.Southwest;
     case Himmelsrichtung.W:
       return CompassDirection.West;
-    case Himmelsrichtung.NW:
+    case Himmelsrichtung.Nw:
       return CompassDirection.Northwest;
   }
 }
@@ -133,7 +138,7 @@ function createArm(nummer: number) {
     return {
       compassDirection: toCompassDirection(side),
       direction:
-        richtung === Bewegungsrichtung.EIN
+        richtung === Bewegungsrichtung.Ein
           ? FjsDirection.Incoming
           : FjsDirection.Outgoing,
       visible: true,
